@@ -9,6 +9,7 @@ class TestBooksCollector:
     
     @pytest.mark.parametrize('book_name', ['', 'B' * 41, 'B' * 42])
     def test_add_new_book_incorrect_name(self, collector, book_name):
+        collector.add_new_book(book_name)
         assert len(collector.get_books_genre()) == 0
 
     def test_add_new_book_twice_unsuccess(self, collector):
